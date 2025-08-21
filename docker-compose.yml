@@ -1,0 +1,19 @@
+services:
+  v1db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    env_file: .env
+    ports:
+      - 1433:1433
+
+  v3db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    env_file: .env
+    ports:
+      - 1434:1433
+
+  console:
+    image: mcr.microsoft.com/mssql-tools:latest
+    env_file: .env
+    volumes:
+      - ./scripts:/init/
+    entrypoint: ["/bin/bash", "-lc"]
