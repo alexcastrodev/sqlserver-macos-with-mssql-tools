@@ -12,6 +12,14 @@ docker compose run -it console bash
 /opt/mssql-tools/bin/sqlcmd -S v3db,1433 -U sa -P $MSSQL_SA_PASSWORD -i /init/v3.sql
 ```
 
+# Teste de conexão
+
+docker run -it --rm \
+  --network host \
+  mcr.microsoft.com/mssql-tools:latest \
+  /opt/mssql-tools18/bin/sqlcmd -S localhost,1433 -U sa -P "MinhaSenha123"
+
+
 # Documentation
 
 https://devblogs.microsoft.com/azure-sql/development-with-sql-in-containers-on-macos/
